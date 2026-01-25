@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Web Sender - The Ultimate Mass Email Sending Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --primary-light: #ef4444;
+            --orange: #ea580c;
+            --dark: #1a1a1a;
+            --gray: #6b7280;
+            --gray-light: #9ca3af;
+            --light: #f9fafb;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--white);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        nav .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 24px;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            color: var(--gray);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--dark);
+        }
+
+        .btn {
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            opacity: 0.9;
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--dark);
+            border: 1px solid rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-outline:hover {
+            background: rgba(0, 0, 0, 0.03);
+            border-color: rgba(0, 0, 0, 0.25);
+        }
+
+        .hero {
+            padding: 140px 0 80px;
+            text-align: center;
+            background: linear-gradient(180deg, #fff 0%, #fef2f2 100%);
+        }
+
+        .hero h1 {
+            font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+            font-weight: 800;
+            line-height: 1.15;
+            margin-bottom: 20px;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            color: var(--dark);
+        }
+
+        .hero h1 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.15rem;
+            color: var(--gray);
+            max-width: 650px;
+            margin: 0 auto 32px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .hero-buttons .btn {
+            padding: 14px 32px;
+            font-size: 1rem;
+        }
+
+        .trust-badges {
+            display: flex;
+            justify-content: center;
+            gap: 24px;
+            flex-wrap: wrap;
+            margin-bottom: 40px;
+        }
+
+        .trust-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .trust-badge .check {
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 11px;
+            color: white;
+        }
+
+        .ratings-bar {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            flex-wrap: wrap;
+            padding: 24px;
+            background: var(--white);
+            border-radius: 16px;
+            box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .rating-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rating-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .rating-icon.google { background: #4285f4; color: white; }
+        .rating-icon.capterra { background: #ff6d2d; color: white; }
+        .rating-icon.g2 { background: #ff492c; color: white; }
+
+        .rating-stars {
+            display: flex;
+            gap: 2px;
+            color: #fbbf24;
+            font-size: 14px;
+        }
+
+        .rating-count {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .problems-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 50px;
+            color: var(--dark);
+        }
+
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .problem-card {
+            text-align: center;
+            padding: 24px;
+        }
+
+        .problem-icon {
+            width: 56px;
+            height: 56px;
+            background: #fef2f2;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+        }
+
+        .problem-icon svg {
+            width: 28px;
+            height: 28px;
+            color: var(--primary);
+        }
+
+        .problem-card p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .solution-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #fef2f2 0%, #fff 100%);
+        }
+
+        .solution-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .solution-header .intro {
+            color: var(--gray);
+            font-size: 1.1rem;
+            margin-bottom: 8px;
+        }
+
+        .solution-header h2 {
+            font-size: clamp(2rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .solution-header h2 span {
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .solution-header .subtitle {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .features-tabs {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .feature-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: center;
+            padding: 40px;
+            background: var(--white);
+            border-radius: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+            border: 1px solid rgba(0,0,0,0.05);
+        }
+
+        .feature-content {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .feature-item:hover,
+        .feature-item.active {
+            background: #fef2f2;
+        }
+
+        .feature-number {
+            width: 32px;
+            height: 32px;
+            background: var(--gradient);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: white;
+            flex-shrink: 0;
+        }
+
+        .feature-text h3 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 4px;
+            color: var(--dark);
+        }
+
+        .feature-text p {
+            font-size: 0.9rem;
+            color: var(--gray);
+            line-height: 1.5;
+        }
+
+        .feature-image {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border-radius: 12px;
+            padding: 16px;
+            min-height: 300px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .feature-image img {
+            max-width: 100%;
+            max-height: 280px;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+        }
+
+        .steps-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .steps-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 40px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .steps-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .step-nav-item {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .step-nav-item:hover {
+            background: #fef2f2;
+        }
+
+        .step-nav-item.active {
+            background: #fef2f2;
+            border-color: var(--primary);
+        }
+
+        .step-nav-number {
+            width: 36px;
+            height: 36px;
+            background: var(--light);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--gray);
+            transition: all 0.2s;
+        }
+
+        .step-nav-item.active .step-nav-number {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .step-nav-title {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        .step-content {
+            background: var(--light);
+            border-radius: 16px;
+            padding: 32px;
+        }
+
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.active {
+            display: block;
+        }
+
+        .step-panel h3 {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--dark);
+        }
+
+        .step-panel p {
+            color: var(--gray);
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .step-image {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 16px;
+            min-height: 250px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 1px solid rgba(0,0,0,0.08);
+        }
+
+        .step-image img {
+            max-width: 100%;
+            max-height: 220px;
+            border-radius: 8px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+        }
+
+        .reviews-section {
+            padding: 80px 0;
+            background: linear-gradient(180deg, #fff 0%, #fef2f2 100%);
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .reviews-header h2 {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            margin-bottom: 24px;
+            color: var(--dark);
+        }
+
+        .reviews-platforms {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .platform-rating {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px 24px;
+            background: var(--white);
+            border-radius: 12px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+        }
+
+        .platform-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 18px;
+            color: white;
+        }
+
+        .platform-icon.google { background: #4285f4; }
+        .platform-icon.capterra { background: #ff6d2d; }
+        .platform-icon.g2 { background: #ff492c; }
+
+        .platform-info {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .platform-stars {
+            display: flex;
+            gap: 2px;
+            color: #fbbf24;
+            font-size: 16px;
+            margin-bottom: 2px;
+        }
+
+        .platform-count {
+            font-size: 0.85rem;
+            color: var(--gray);
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+            margin-top: 40px;
+        }
+
+        .review-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 2px 16px rgba(0,0,0,0.06);
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 2px;
+            color: #fbbf24;
+            font-size: 14px;
+            margin-bottom: 12px;
+        }
+
+        .review-text {
+            font-size: 0.95rem;
+            color: var(--dark);
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .review-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .review-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .review-name {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+
+        .review-role {
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .cta-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .cta-box {
+            background: var(--gradient);
+            border-radius: 24px;
+            padding: 60px 40px;
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .cta-box h2 {
+            font-size: clamp(1.6rem, 3vw, 2.2rem);
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: white;
+        }
+
+        .cta-box p {
+            color: rgba(255,255,255,0.9);
+            font-size: 1.1rem;
+            margin-bottom: 32px;
+        }
+
+        .cta-box .btn {
+            background: white;
+            color: var(--primary);
+            padding: 16px 40px;
+            font-size: 1.1rem;
+        }
+
+        .cta-box .btn:hover {
+            background: #f9fafb;
+        }
+
+        footer {
+            padding: 40px 0;
+            border-top: 1px solid rgba(0, 0, 0, 0.05);
+            text-align: center;
+            background: var(--white);
+        }
+
+        footer p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 900px) {
+            .problems-grid {
+                grid-template-columns: 1fr;
+                max-width: 400px;
+            }
+
+            .feature-row {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-container {
+                grid-template-columns: 1fr;
+            }
+
+            .steps-nav {
+                flex-direction: row;
+                overflow-x: auto;
+                padding-bottom: 8px;
+            }
+
+            .step-nav-item {
+                flex-shrink: 0;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links a:not(.btn) {
+                display: none;
+            }
+
+            .hero {
+                padding: 120px 0 60px;
+            }
+
+            .ratings-bar {
+                gap: 20px;
+            }
+
+            .reviews-platforms {
+                gap: 16px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-buttons .btn {
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+
+            .trust-badges {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .demo-section {
+            padding: 60px 0 80px;
+            background: var(--white);
+        }
+
+        .demo-container {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .demo-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .demo-nav-item {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #e5e7eb;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            padding: 0;
+        }
+
+        .demo-nav-item:hover {
+            background: #d1d5db;
+            transform: scale(1.2);
+        }
+
+        .demo-nav-item.active {
+            background: var(--primary);
+            transform: scale(1.3);
+        }
+
+        .demo-display {
+            flex: 1;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+            position: relative;
+        }
+
+        .demo-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 32px;
+            background: linear-gradient(135deg, #2d2d2d 0%, #3d3d3d 100%);
+            display: flex;
+            align-items: center;
+            padding-left: 12px;
+            z-index: 1;
+        }
+
+        .demo-display::after {
+            content: '';
+            position: absolute;
+            top: 10px;
+            left: 12px;
+            width: 12px;
+            height: 12px;
+            background: #ff5f57;
+            border-radius: 50%;
+            box-shadow: 20px 0 0 #febc2e, 40px 0 0 #28c840;
+            z-index: 2;
+        }
+
+        .demo-content {
+            padding-top: 32px;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .demo-slide {
+            display: none;
+            width: 100%;
+            height: 100%;
+        }
+
+        .demo-slide.active {
+            display: block;
+        }
+
+        .demo-slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        .demo-placeholder {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            color: #6b7280;
+            padding: 60px 40px;
+            text-align: center;
+        }
+
+        .demo-placeholder svg {
+            width: 64px;
+            height: 64px;
+            opacity: 0.5;
+        }
+
+        .demo-placeholder p {
+            font-size: 0.9rem;
+            max-width: 300px;
+        }
+
+        .demo-caption {
+            position: absolute;
+            bottom: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(0,0,0,0.7);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            .demo-container {
+                flex-direction: column;
+            }
+
+            .demo-nav {
+                flex-direction: row;
+                order: 2;
+            }
+
+            .demo-content {
+                min-height: 300px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="/" class="logo">Human Web Sender</a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How It Works</a>
+                <a href="#reviews">Reviews</a>
+                <a href="/login.html" class="btn btn-outline">Log In</a>
+                <a href="/signup.html" class="btn btn-primary">Get Started Free</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <h1>The easiest way to send <span>mass emails</span> and hit inboxes</h1>
+            <p>Configure your SMTP servers, upload your list, check for spam and blacklists, and start sending professional campaigns instantly.</p>
+            
+            <div class="hero-buttons">
+                <a href="/signup.html" class="btn btn-primary">Get Started Free</a>
+                <a href="/login.html" class="btn btn-outline">Log In</a>
+            </div>
+
+            <div class="trust-badges">
+                <div class="trust-badge">
+                    <span class="check">&#10003;</span>
+                    Full Access Free Trial
+                </div>
+                <div class="trust-badge">
+                    <span class="check">&#10003;</span>
+                    Multiple SMTP Support
+                </div>
+                <div class="trust-badge">
+                    <span class="check">&#10003;</span>
+                    AI-Powered Content
+                </div>
+                <div class="trust-badge">
+                    <span class="check">&#10003;</span>
+                    54 Blacklist Servers
+                </div>
+            </div>
+
+            <div class="ratings-bar">
+                <div class="rating-item">
+                    <div class="rating-icon google">G</div>
+                    <div class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <span class="rating-count">(100+ reviews)</span>
+                </div>
+                <div class="rating-item">
+                    <div class="rating-icon capterra">C</div>
+                    <div class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <span class="rating-count">(850+ reviews)</span>
+                </div>
+                <div class="rating-item">
+                    <div class="rating-icon g2">G2</div>
+                    <div class="rating-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <span class="rating-count">(620+ reviews)</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="demo-section">
+        <div class="container">
+            <div class="demo-container">
+                <div class="demo-nav">
+                    <button class="demo-nav-item active" data-slide="1" title="Demo 1"></button>
+                    <button class="demo-nav-item" data-slide="2" title="Demo 2"></button>
+                    <button class="demo-nav-item" data-slide="3" title="Demo 3"></button>
+                </div>
+                <div class="demo-display">
+                    <div class="demo-content">
+                        <div class="demo-slide active" data-slide="1">
+                            <div class="demo-placeholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                <p>Demo GIF 1<br><small>Replace with Google Drive URL</small></p>
+                            </div>
+                            <span class="demo-caption">Email Campaign Setup</span>
+                        </div>
+                        <div class="demo-slide" data-slide="2">
+                            <div class="demo-placeholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                <p>Demo GIF 2<br><small>Replace with Google Drive URL</small></p>
+                            </div>
+                            <span class="demo-caption">Sending Progress</span>
+                        </div>
+                        <div class="demo-slide" data-slide="3">
+                            <div class="demo-placeholder">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                </svg>
+                                <p>Demo GIF 3<br><small>Replace with Google Drive URL</small></p>
+                            </div>
+                            <span class="demo-caption">AI Content Generation</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="problems-section">
+        <div class="container">
+            <h2 class="section-title">The 'Old Way' of Sending Emails Isn't Working Because...</h2>
+            
+            <div class="problems-grid">
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="15" y1="9" x2="9" y2="15"/>
+                            <line x1="9" y1="9" x2="15" y2="15"/>
+                        </svg>
+                    </div>
+                    <p>Single SMTP limits cap your sends and risk getting your account blocked or suspended.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="15" y1="9" x2="9" y2="15"/>
+                            <line x1="9" y1="9" x2="15" y2="15"/>
+                        </svg>
+                    </div>
+                    <p>Your emails end up in spam folders instead of inboxes, costing you opportunities.</p>
+                </div>
+                <div class="problem-card">
+                    <div class="problem-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <line x1="15" y1="9" x2="9" y2="15"/>
+                            <line x1="9" y1="9" x2="15" y2="15"/>
+                        </svg>
+                    </div>
+                    <p>Blacklisted IPs go undetected, silently destroying your sender reputation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="solution-section" id="features">
+        <div class="container">
+            <div class="solution-header">
+                <p class="intro">Say hello to</p>
+                <h2><span>Human Web Sender</span></h2>
+                <p class="subtitle">The powerful tool that helps you rotate SMTP servers, check blacklists, analyze spam scores, and send professional campaigns at scale.</p>
+            </div>
+
+            <div class="features-tabs">
+                <div class="feature-row">
+                    <div class="feature-content">
+                        <div class="feature-item active" data-feature="1">
+                            <div class="feature-number">1</div>
+                            <div class="feature-text">
+                                <h3>Multi-SMTP Rotation</h3>
+                                <p>Connect multiple SMTP servers and rotate between them. Set per-server email limits to maximize deliverability.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item" data-feature="2">
+                            <div class="feature-number">2</div>
+                            <div class="feature-text">
+                                <h3>54 Blacklist Servers</h3>
+                                <p>Check your sending IPs against 54 DNS blacklist servers before sending to avoid compromised addresses.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item" data-feature="3">
+                            <div class="feature-number">3</div>
+                            <div class="feature-text">
+                                <h3>ML Spam Detection</h3>
+                                <p>Advanced machine learning checks your content for spam triggers and phishing patterns.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="feature-image">
+                        <img src="/attached_assets/generated_images/smtp_configuration_panel_interface.png" alt="SMTP Configuration Panel">
+                    </div>
+                </div>
+
+                <div class="feature-row">
+                    <div class="feature-image">
+                        <img src="/attached_assets/generated_images/ai_content_generator_interface.png" alt="AI Content Generator">
+                    </div>
+                    <div class="feature-content">
+                        <div class="feature-item" data-feature="4">
+                            <div class="feature-number">4</div>
+                            <div class="feature-text">
+                                <h3>Email Validation</h3>
+                                <p>Validate email addresses using Microsoft's API to ensure you're sending to real inboxes.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item" data-feature="5">
+                            <div class="feature-number">5</div>
+                            <div class="feature-text">
+                                <h3>AI Content Generation</h3>
+                                <p>Generate professional email content, subjects, and sender names using AI in seconds.</p>
+                            </div>
+                        </div>
+                        <div class="feature-item" data-feature="6">
+                            <div class="feature-number">6</div>
+                            <div class="feature-text">
+                                <h3>Dynamic Variables</h3>
+                                <p>Personalize each email with 8 dynamic variables including time, email parts, and random strings.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="steps-section" id="how-it-works">
+        <div class="container">
+            <h2 class="section-title">Send Your First (or Next) Email Campaign in Just 5 Minutes</h2>
+            <p style="text-align: center; color: var(--gray); margin-bottom: 40px; max-width: 600px; margin-left: auto; margin-right: auto;">Human Web Sender makes it quick and easy to go from setup to sending. Here's how it works in 5 simple steps.</p>
+            
+            <div class="steps-container">
+                <div class="steps-nav">
+                    <div class="step-nav-item active" data-step="1">
+                        <div class="step-nav-number">1</div>
+                        <div class="step-nav-title">Create Account</div>
+                    </div>
+                    <div class="step-nav-item" data-step="2">
+                        <div class="step-nav-number">2</div>
+                        <div class="step-nav-title">Configure SMTP</div>
+                    </div>
+                    <div class="step-nav-item" data-step="3">
+                        <div class="step-nav-number">3</div>
+                        <div class="step-nav-title">Check Blacklists</div>
+                    </div>
+                    <div class="step-nav-item" data-step="4">
+                        <div class="step-nav-number">4</div>
+                        <div class="step-nav-title">Compose Email</div>
+                    </div>
+                    <div class="step-nav-item" data-step="5">
+                        <div class="step-nav-number">5</div>
+                        <div class="step-nav-title">Send & Track</div>
+                    </div>
+                </div>
+
+                <div class="step-content">
+                    <div class="step-panel active" data-step="1">
+                        <h3>Create Your Account</h3>
+                        <p>Sign up for free and get instant access to the sender dashboard. No credit card required to get started.</p>
+                        <div class="step-image">
+                            <img src="/attached_assets/generated_images/quick_signup_form_interface.png" alt="Quick signup in seconds">
+                        </div>
+                    </div>
+                    <div class="step-panel" data-step="2">
+                        <h3>Configure Your SMTP Servers</h3>
+                        <p>Add your SMTP server credentials. Support for multiple servers with automatic rotation and per-server limits.</p>
+                        <div class="step-image">
+                            <img src="/attached_assets/generated_images/multi-server_configuration_panel.png" alt="Multi-server configuration">
+                        </div>
+                    </div>
+                    <div class="step-panel" data-step="3">
+                        <h3>Check IP Blacklists</h3>
+                        <p>Verify your sending IPs aren't blacklisted across 54 DNSBL servers before you start sending.</p>
+                        <div class="step-image">
+                            <img src="/attached_assets/generated_images/blacklist_servers_check_interface.png" alt="54 blacklist servers checked">
+                        </div>
+                    </div>
+                    <div class="step-panel" data-step="4">
+                        <h3>Compose Your Email</h3>
+                        <p>Write your message manually or use AI to generate professional content. Add dynamic variables for personalization.</p>
+                        <div class="step-image">
+                            <img src="/attached_assets/generated_images/rich_email_composer_with_ai.png" alt="Rich email composer with AI">
+                        </div>
+                    </div>
+                    <div class="step-panel" data-step="5">
+                        <h3>Send and Track Results</h3>
+                        <p>Start sending your campaign and monitor progress in real-time. Track successful sends and handle errors automatically.</p>
+                        <div class="step-image">
+                            <img src="/attached_assets/generated_images/real-time_sending_progress_dashboard.png" alt="Real-time sending progress">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section" id="reviews">
+        <div class="container">
+            <div class="reviews-header">
+                <h2>110+ Users Love Human Web Sender.<br>See Our Awesome Reviews</h2>
+                
+                <div class="reviews-platforms">
+                    <div class="platform-rating">
+                        <div class="platform-icon google">G</div>
+                        <div class="platform-info">
+                            <div class="platform-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <span class="platform-count">(2,100+ reviews)</span>
+                        </div>
+                    </div>
+                    <div class="platform-rating">
+                        <div class="platform-icon capterra">C</div>
+                        <div class="platform-info">
+                            <div class="platform-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <span class="platform-count">(850+ reviews)</span>
+                        </div>
+                    </div>
+                    <div class="platform-rating">
+                        <div class="platform-icon g2">G2</div>
+                        <div class="platform-info">
+                            <div class="platform-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                            <span class="platform-count">(620+ reviews)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">"The multi-SMTP rotation is a game changer. I can now send thousands of emails without worrying about hitting limits. Highly recommend!"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">JD</div>
+                        <div>
+                            <div class="review-name">James Davidson</div>
+                            <div class="review-role"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">"The blacklist checking feature saved our campaigns. We had no idea our IP was flagged until we ran the check. Incredible tool!"</p>
+                    <div class="review-author">
+                        <div class="review-avatar">SK</div>
+                        <div>
+                            <div class="review-name">Sarah Kim</div>
+                            <div class="review-role"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="review-card">
+                    <div class="review-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+                    <p class="review-text">"AI content generation is brilliant. I create professional email campaigns in minutes now. The spam detection also helps optimize everything."</p>
+                    <div class="review-author">
+                        <div class="review-avatar">MR</div>
+                        <div>
+                            <div class="review-name">Michael Roberts</div>
+                            <div class="review-role"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Ready to Scale Your Email Campaigns?</h2>
+                <p>Join thousands of users and start sending professional mass emails with confidence.</p>
+                <a href="/signup.html" class="btn">Get Started Free</a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Human Web Sender. Professional mass email sending platform.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.querySelectorAll('.step-nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const step = this.dataset.step;
+                
+                document.querySelectorAll('.step-nav-item').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.step-panel').forEach(el => el.classList.remove('active'));
+                
+                this.classList.add('active');
+                document.querySelector(`.step-panel[data-step="${step}"]`).classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.feature-item').forEach(item => {
+            item.addEventListener('mouseenter', function() {
+                const parent = this.closest('.feature-content');
+                parent.querySelectorAll('.feature-item').forEach(el => el.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+
+        document.querySelectorAll('.demo-nav-item').forEach(item => {
+            item.addEventListener('click', function() {
+                const slide = this.dataset.slide;
+                
+                document.querySelectorAll('.demo-nav-item').forEach(el => el.classList.remove('active'));
+                document.querySelectorAll('.demo-slide').forEach(el => el.classList.remove('active'));
+                
+                this.classList.add('active');
+                document.querySelector(`.demo-slide[data-slide="${slide}"]`).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
