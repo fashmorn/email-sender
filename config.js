@@ -36,7 +36,7 @@ module.exports = {
     },
 
     // Firebase Database URL
-    FIREBASE_DATABASE_URL: process.env.FIREBASE_DATABASE_URL || 'https://humansender-3c677.firebaseio.com',
+    FIREBASE_DATABASE_URL: process.env.FIREBASE_DATABASE_URL || 'sender-4271b.firebaseapp.com',
 
     // Server Configuration
     PORT: process.env.PORT || 5000,
