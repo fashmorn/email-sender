@@ -1,0 +1,18 @@
+# cPanel Node.js Application Configuration
+# This file helps route requests to your Node.js application
+
+# Enable URL rewriting
+RewriteEngine On
+
+# Proxy all requests to Node.js server
+RewriteRule ^(.*)$ http://localhost:5000/$1 [P,L]
+
+# Or if your cPanel uses a different setup, try:
+# DirectoryIndex app.js
+# PassengerAppRoot /home/username/public_html
+# PassengerAppType node
+# PassengerStartupFile server.js
+
+# Note: The exact configuration depends on your cPanel hosting provider.
+# Some hosts use Passenger, others use custom Node.js setups.
+# Contact your hosting provider if the above doesn't work.
