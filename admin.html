@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin CMS - Human Web Sender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #dc2626;
+            --primary-dark: #b91c1c;
+            --primary-light: #ef4444;
+            --orange: #ea580c;
+            --dark: #0a0a0a;
+            --dark-light: #171717;
+            --dark-card: #1a1a1a;
+            --gray: #525252;
+            --gray-light: #a3a3a3;
+            --light: #fafafa;
+            --white: #ffffff;
+            --gradient: linear-gradient(135deg, #dc2626 0%, #ea580c 100%);
+            --success: #22c55e;
+            --warning: #eab308;
+            --error: #ef4444;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: var(--dark);
+            min-height: 100vh;
+            color: var(--white);
+        }
+
+        .header {
+            background: rgba(10, 10, 10, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-size: 1.4rem;
+            font-weight: 800;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .nav-links a, .nav-links button {
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        .nav-links a {
+            color: var(--gray-light);
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .nav-links a:hover {
+            color: var(--white);
+            border-color: rgba(255, 255, 255, 0.2);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .nav-links button {
+            background: var(--gradient);
+            color: white;
+            border: none;
+        }
+
+        .nav-links button:hover {
+            opacity: 0.9;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .page-title {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-subtitle {
+            color: var(--gray-light);
+            margin-bottom: 2rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: var(--dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.2s;
+        }
+
+        .stat-card:hover {
+            border-color: rgba(220, 38, 38, 0.3);
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stat-label {
+            color: var(--gray-light);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+
+        .users-table {
+            background: var(--dark-card);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+
+        .table-header {
+            background: var(--dark-light);
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-weight: 600;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th, td {
+            padding: 1rem 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        th {
+            background: rgba(23, 23, 23, 0.8);
+            font-weight: 600;
+            color: var(--gray-light);
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        tr:hover {
+            background: rgba(220, 38, 38, 0.03);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-pending {
+            background: rgba(234, 179, 8, 0.15);
+            color: #fbbf24;
+        }
+
+        .status-authorized {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+
+        .status-disabled {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        .permission-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .permission-yes {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+        }
+
+        .permission-no {
+            background: rgba(100, 116, 139, 0.15);
+            color: var(--gray-light);
+        }
+
+        .admin-badge {
+            background: rgba(220, 38, 38, 0.15);
+            color: var(--primary-light);
+        }
+
+        .actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.4rem 0.8rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+        .btn-authorize {
+            background: linear-gradient(135deg, #22c55e, #16a34a);
+            color: white;
+        }
+
+        .btn-authorize-ai {
+            background: var(--gradient);
+            color: white;
+        }
+
+        .btn-disable {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-disable:hover {
+            background: rgba(239, 68, 68, 0.25);
+        }
+
+        .btn-enable {
+            background: rgba(34, 197, 94, 0.15);
+            color: #4ade80;
+            border: 1px solid rgba(34, 197, 94, 0.3);
+        }
+
+        .btn-toggle-ai {
+            background: rgba(234, 88, 12, 0.15);
+            color: #fb923c;
+            border: 1px solid rgba(234, 88, 12, 0.3);
+        }
+
+        .btn-admin {
+            background: rgba(220, 38, 38, 0.15);
+            color: var(--primary-light);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray-light);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: var(--gray-light);
+        }
+
+        .user-email {
+            color: var(--gray-light);
+            font-size: 0.85rem;
+        }
+
+        .user-date {
+            color: var(--gray);
+            font-size: 0.8rem;
+        }
+
+        .alert {
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .alert-success {
+            background: rgba(34, 197, 94, 0.15);
+            border: 1px solid rgba(34, 197, 94, 0.3);
+            color: #4ade80;
+        }
+
+        .alert-error {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #f87171;
+        }
+
+        @media (max-width: 768px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            th, td {
+                padding: 0.75rem;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+        }
+
+        /* Confirmation Modal Styles */
+        .confirm-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            animation: confirmOverlayIn 0.3s ease forwards;
+        }
+
+        @keyframes confirmOverlayIn {
+            to { background: rgba(0, 0, 0, 0.85); }
+        }
+
+        @keyframes confirmOverlayOut {
+            from { background: rgba(0, 0, 0, 0.85); }
+            to { background: rgba(0, 0, 0, 0); }
+        }
+
+        .confirm-modal {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            border: 1px solid rgba(220, 38, 38, 0.3);
+            border-radius: 16px;
+            padding: 32px;
+            text-align: center;
+            max-width: 400px;
+            width: 90%;
+            transform: scale(0.8) translateY(20px);
+            opacity: 0;
+            animation: confirmModalIn 0.4s ease 0.1s forwards;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.5), 0 0 100px rgba(220, 38, 38, 0.1);
+        }
+
+        @keyframes confirmModalIn {
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        @keyframes confirmModalOut {
+            from { transform: scale(1) translateY(0); opacity: 1; }
+            to { transform: scale(0.8) translateY(20px); opacity: 0; }
+        }
+
+        .confirm-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: iconBounce 0.5s ease 0.3s;
+        }
+
+        .confirm-icon.warning {
+            background: rgba(234, 179, 8, 0.15);
+            color: #fbbf24;
+        }
+
+        .confirm-icon.danger {
+            background: rgba(239, 68, 68, 0.15);
+            color: #f87171;
+        }
+
+        .confirm-icon.info {
+            background: rgba(59, 130, 246, 0.15);
+            color: #60a5fa;
+        }
+
+        @keyframes iconBounce {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        .confirm-modal h3 {
+            color: #fff;
+            font-size: 20px;
+            font-weight: 700;
+            margin: 0 0 12px 0;
+        }
+
+        .confirm-modal p {
+            color: #a3a3a3;
+            font-size: 14px;
+            margin: 0 0 24px 0;
+            line-height: 1.6;
+        }
+
+        .confirm-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .confirm-btn {
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: all 0.2s ease;
+            min-width: 100px;
+        }
+
+        .confirm-btn-cancel {
+            background: rgba(255, 255, 255, 0.1);
+            color: #a3a3a3;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .confirm-btn-cancel:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: #fff;
+        }
+
+        .confirm-btn-confirm {
+            background: var(--gradient);
+            color: #fff;
+        }
+
+        .confirm-btn-confirm:hover {
+            opacity: 0.9;
+            transform: translateY(-1px);
+        }
+
+        .confirm-btn-confirm.danger {
+            background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+        }
+
+        .confirm-btn-confirm.warning {
+            background: linear-gradient(135deg, #eab308 0%, #ca8a04 100%);
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <a href="/" class="logo">Human Web Sender</a>
+        <nav class="nav-links">
+            <a href="/sender">Sender Dashboard</a>
+            <button onclick="logout()">Logout</button>
+        </nav>
+    </header>
+
+    <div class="container">
+        <h1 class="page-title">Admin CMS</h1>
+        <p class="page-subtitle">Manage users and their permissions</p>
+
+        <div id="alert" class="alert"></div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-value" id="totalUsers">-</div>
+                <div class="stat-label">Total Users</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="authorizedUsers">-</div>
+                <div class="stat-label">Authorized</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="pendingUsers">-</div>
+                <div class="stat-label">Pending</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="aiUsers">-</div>
+                <div class="stat-label">With AI Access</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-value" id="sendUsers">-</div>
+                <div class="stat-label">With Send Access</div>
+            </div>
+        </div>
+
+        <div class="users-table">
+            <div class="table-header">User Management</div>
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Status</th>
+                        <th>Permissions</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="usersTableBody">
+                    <tr>
+                        <td colspan="5" class="loading">Loading users...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script>
+        let users = [];
+
+        // Animated confirmation modal
+        function showConfirm(options) {
+            return new Promise((resolve) => {
+                const { title, message, type = 'warning', confirmText = 'Confirm', cancelText = 'Cancel' } = options;
+                
+                const icons = {
+                    warning: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
+                        <line x1="12" y1="9" x2="12" y2="13"></line>
+                        <line x1="12" y1="17" x2="12.01" y2="17"></line>
+                    </svg>`,
+                    danger: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="15" y1="9" x2="9" y2="15"></line>
+                        <line x1="9" y1="9" x2="15" y2="15"></line>
+                    </svg>`,
+                    info: `<svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <path d="M12 16v-4"></path>
+                        <path d="M12 8h.01"></path>
+                    </svg>`
+                };
+
+                const overlay = document.createElement('div');
+                overlay.className = 'confirm-overlay';
+                overlay.innerHTML = `
+                    <div class="confirm-modal">
+                        <div class="confirm-icon ${type}">${icons[type]}</div>
+                        <h3>${title}</h3>
+                        <p>${message}</p>
+                        <div class="confirm-buttons">
+                            <button class="confirm-btn confirm-btn-cancel">${cancelText}</button>
+                            <button class="confirm-btn confirm-btn-confirm ${type}">${confirmText}</button>
+                        </div>
+                    </div>
+                `;
+
+                document.body.appendChild(overlay);
+
+                const closeModal = (result) => {
+                    const modal = overlay.querySelector('.confirm-modal');
+                    modal.style.animation = 'confirmModalOut 0.3s ease forwards';
+                    overlay.style.animation = 'confirmOverlayOut 0.3s ease forwards';
+                    setTimeout(() => {
+                        overlay.remove();
+                        resolve(result);
+                    }, 300);
+                };
+
+                overlay.querySelector('.confirm-btn-cancel').addEventListener('click', () => closeModal(false));
+                overlay.querySelector('.confirm-btn-confirm').addEventListener('click', () => closeModal(true));
+                overlay.addEventListener('click', (e) => {
+                    if (e.target === overlay) closeModal(false);
+                });
+            });
+        }
+
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/admin/users');
+                const data = await response.json();
+                
+                if (data.success) {
+                    users = data.users;
+                    renderUsers();
+                    updateStats();
+                } else {
+                    showAlert('Failed to load users: ' + data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error loading users', 'error');
+            }
+        }
+
+        function renderUsers() {
+            const tbody = document.getElementById('usersTableBody');
+            
+            if (users.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="5" class="empty-state">No users found</td></tr>';
+                return;
+            }
+
+            tbody.innerHTML = users.map(user => `
+                <tr>
+                    <td>
+                        <div><strong>${escapeHtml(user.username)}</strong></div>
+                        <div class="user-email">${escapeHtml(user.email)}</div>
+                    </td>
+                    <td>
+                        <span class="status-badge status-${user.status || 'pending'}">${user.status || 'pending'}</span>
+                        ${user.is_admin ? '<span class="permission-badge admin-badge" style="margin-left: 0.5rem;">Admin</span>' : ''}
+                    </td>
+                    <td>
+                        <span class="permission-badge ${user.can_send ? 'permission-yes' : 'permission-no'}" style="margin-right: 0.5rem;">
+                            Send: ${user.can_send ? 'Yes' : 'No'}
+                        </span>
+                        <span class="permission-badge ${user.can_use_ai ? 'permission-yes' : 'permission-no'}">
+                            AI: ${user.can_use_ai ? 'Yes' : 'No'}
+                        </span>
+                    </td>
+                    <td>
+                        <div class="user-date">${new Date(user.created_at).toLocaleDateString()}</div>
+                    </td>
+                    <td>
+                        <div class="actions">
+                            ${user.status !== 'authorized' ? `
+                                <button class="btn btn-authorize" onclick="authorizeUser('${user.id}', false, true)">Authorize</button>
+                                <button class="btn btn-authorize-ai" onclick="authorizeUser('${user.id}', true, true)">Authorize + AI</button>
+                            ` : ''}
+                            ${user.status === 'authorized' && !user.can_send ? `
+                                <button class="btn btn-authorize" onclick="toggleSend('${user.id}', true)">Enable Send</button>
+                            ` : ''}
+                            ${user.status === 'authorized' && user.can_send ? `
+                                <button class="btn btn-disable" onclick="toggleSend('${user.id}', false)">Disable Send</button>
+                            ` : ''}
+                            ${user.status === 'authorized' && !user.can_use_ai ? `
+                                <button class="btn btn-toggle-ai" onclick="toggleAI('${user.id}', true)">Enable AI</button>
+                            ` : ''}
+                            ${user.status === 'authorized' && user.can_use_ai ? `
+                                <button class="btn btn-toggle-ai" onclick="toggleAI('${user.id}', false)">Disable AI</button>
+                            ` : ''}
+                            ${user.status !== 'disabled' ? `
+                                <button class="btn btn-disable" onclick="disableUser('${user.id}')">Disable</button>
+                            ` : `
+                                <button class="btn btn-enable" onclick="authorizeUser('${user.id}', false, true)">Enable</button>
+                            `}
+                            ${!user.is_admin ? `
+                                <button class="btn btn-admin" onclick="makeAdmin('${user.id}', true)">Make Admin</button>
+                            ` : `
+                                <button class="btn btn-admin" onclick="makeAdmin('${user.id}', false)">Remove Admin</button>
+                            `}
+                        </div>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function updateStats() {
+            document.getElementById('totalUsers').textContent = users.length;
+            document.getElementById('authorizedUsers').textContent = users.filter(u => u.status === 'authorized').length;
+            document.getElementById('pendingUsers').textContent = users.filter(u => u.status === 'pending' || !u.status).length;
+            document.getElementById('aiUsers').textContent = users.filter(u => u.can_use_ai).length;
+            document.getElementById('sendUsers').textContent = users.filter(u => u.can_send).length;
+        }
+
+        async function authorizeUser(id, canUseAi, canSend) {
+            try {
+                const response = await fetch(`/api/admin/users/${id}/authorize`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ canUseAi, canSend })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('User authorized successfully', 'success');
+                    loadUsers();
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error authorizing user', 'error');
+            }
+        }
+
+        async function toggleSend(id, canSend) {
+            try {
+                const response = await fetch(`/api/admin/users/${id}/toggle-send`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ canSend })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert(`Send access ${canSend ? 'enabled' : 'disabled'} successfully`, 'success');
+                    loadUsers();
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error updating send permission', 'error');
+            }
+        }
+
+        async function disableUser(id) {
+            const user = users.find(u => u.id === id);
+            const confirmed = await showConfirm({
+                title: 'Disable User',
+                message: `Are you sure you want to disable <strong>${escapeHtml(user?.username || 'this user')}</strong>? They will no longer be able to log in.`,
+                type: 'danger',
+                confirmText: 'Disable',
+                cancelText: 'Cancel'
+            });
+            
+            if (!confirmed) return;
+            
+            try {
+                const response = await fetch(`/api/admin/users/${id}/disable`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' }
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert('User disabled successfully', 'success');
+                    loadUsers();
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error disabling user', 'error');
+            }
+        }
+
+        async function toggleAI(id, canUseAi) {
+            try {
+                const response = await fetch(`/api/admin/users/${id}/toggle-ai`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ canUseAi })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert(`AI access ${canUseAi ? 'enabled' : 'disabled'} successfully`, 'success');
+                    loadUsers();
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error updating AI permission', 'error');
+            }
+        }
+
+        async function makeAdmin(id, isAdmin) {
+            const user = users.find(u => u.id === id);
+            const confirmed = await showConfirm({
+                title: isAdmin ? 'Grant Admin Access' : 'Remove Admin Access',
+                message: isAdmin 
+                    ? `Are you sure you want to make <strong>${escapeHtml(user?.username || 'this user')}</strong> an admin? They will have full access to manage all users.`
+                    : `Are you sure you want to remove admin rights from <strong>${escapeHtml(user?.username || 'this user')}</strong>?`,
+                type: isAdmin ? 'warning' : 'danger',
+                confirmText: isAdmin ? 'Make Admin' : 'Remove Admin',
+                cancelText: 'Cancel'
+            });
+            
+            if (!confirmed) return;
+            
+            try {
+                const response = await fetch(`/api/admin/users/${id}/make-admin`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ isAdmin })
+                });
+                const data = await response.json();
+                
+                if (data.success) {
+                    showAlert(`Admin status updated successfully`, 'success');
+                    loadUsers();
+                } else {
+                    showAlert(data.error, 'error');
+                }
+            } catch (error) {
+                showAlert('Error updating admin status', 'error');
+            }
+        }
+
+        function showAlert(message, type) {
+            const alert = document.getElementById('alert');
+            alert.textContent = message;
+            alert.className = `alert alert-${type}`;
+            alert.style.display = 'block';
+            setTimeout(() => { alert.style.display = 'none'; }, 3000);
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        async function logout() {
+            try {
+                await fetch('/api/logout', { method: 'POST' });
+                window.location.href = '/login.html';
+            } catch (error) {
+                window.location.href = '/login.html';
+            }
+        }
+
+        loadUsers();
+    </script>
+</body>
+</html>
