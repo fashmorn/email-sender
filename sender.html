@@ -1,0 +1,2457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Human Web Sender</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/png" href="https://mcusercontent.com/c217b4df7e0ebdb3de8f14353/images/97a20211-7a4c-90b8-a47f-fce53bbc7ca2.png">
+    <style>
+        :root {
+            --primary: #3b82f6;
+            --primary-hover: #2563eb;
+            --success: #10b981;
+            --danger: #ef4444;
+            --warning: #f59e0b;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-tertiary: #f1f5f9;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --border: #e2e8f0;
+            --shadow: 0 1px 3px rgba(0,0,0,0.1), 0 1px 2px rgba(0,0,0,0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+            --radius: 8px;
+            --radius-lg: 12px;
+        }
+
+        [data-theme="dark"] {
+            --primary: #60a5fa;
+            --primary-hover: #3b82f6;
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-tertiary: #334155;
+            --text-primary: #f1f5f9;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 1px 3px rgba(0,0,0,0.3);
+            --shadow-lg: 0 10px 15px -3px rgba(0,0,0,0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-secondary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .header {
+            background: var(--bg-primary);
+            border-bottom: 1px solid var(--border);
+            padding: 16px 24px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 20px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: bold;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 24px;
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 24px;
+        }
+
+        @media (max-width: 1200px) {
+            .main-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .card {
+            background: var(--bg-primary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow);
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            font-weight: 600;
+            font-size: 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin-bottom: 16px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-group small {
+            color: var(--text-muted);
+            font-size: 11px;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 10px 14px;
+            font-size: 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-control::placeholder {
+            color: var(--text-muted);
+        }
+
+        textarea.form-control {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .textarea-large {
+            min-height: 200px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 10px 16px;
+            font-size: 14px;
+            font-weight: 500;
+            border-radius: var(--radius);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border-color: var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-sm {
+            padding: 6px 12px;
+            font-size: 13px;
+        }
+
+        .btn-xs {
+            padding: 4px 8px;
+            font-size: 12px;
+        }
+
+        .radio-group {
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        .radio-label {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .radio-label input[type="radio"] {
+            accent-color: var(--primary);
+        }
+
+        .select-group {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .actions-row {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .link-btn {
+            color: var(--primary);
+            text-decoration: none;
+            font-size: 14px;
+            cursor: pointer;
+        }
+
+        .link-btn:hover {
+            text-decoration: underline;
+        }
+
+        .sidebar-card {
+            margin-bottom: 20px;
+        }
+
+        .info-list {
+            list-style: none;
+        }
+
+        .info-list li {
+            padding: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .info-list li strong {
+            color: var(--text-primary);
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 4px 10px;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .badge-primary {
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--primary);
+        }
+
+        .badge-primary:hover {
+            background: rgba(59, 130, 246, 0.2);
+        }
+
+        .help-section h5 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+        }
+
+        .help-code {
+            font-family: 'Monaco', 'Consolas', monospace;
+            background: var(--bg-tertiary);
+            padding: 2px 6px;
+            border-radius: 4px;
+            font-size: 12px;
+            color: var(--primary);
+        }
+
+        .help-list {
+            list-style: none;
+            font-size: 13px;
+        }
+
+        .help-list li {
+            padding: 4px 0;
+            color: var(--text-secondary);
+        }
+
+        .result-area {
+            margin-top: 20px;
+        }
+
+        .result-container {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 16px;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+
+        .result-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 0;
+            font-size: 13px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .label {
+            display: inline-flex;
+            padding: 2px 8px;
+            font-size: 11px;
+            font-weight: 500;
+            border-radius: 4px;
+        }
+
+        .label-success {
+            background: rgba(16, 185, 129, 0.1);
+            color: var(--success);
+        }
+
+        .label-danger {
+            background: rgba(239, 68, 68, 0.1);
+            color: var(--danger);
+        }
+
+        .label-default {
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+        }
+
+        .loading-message {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 16px;
+            background: rgba(59, 130, 246, 0.1);
+            border-radius: var(--radius);
+            color: var(--primary);
+            font-weight: 500;
+        }
+
+        .spinner {
+            width: 20px;
+            height: 20px;
+            border: 2px solid var(--border);
+            border-top-color: var(--primary);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .alert {
+            padding: 12px 16px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            margin-bottom: 16px;
+        }
+
+        .alert-warning {
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            color: var(--warning);
+        }
+
+        .alert-danger {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: var(--danger);
+        }
+
+        .alert-success {
+            background: rgba(16, 185, 129, 0.1);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            color: var(--success);
+        }
+
+        .update-banner {
+            display: none;
+            padding: 12px 16px;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.3);
+            border-radius: var(--radius);
+            color: var(--warning);
+            font-weight: 500;
+            margin-bottom: 16px;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal-overlay.show {
+            display: flex;
+        }
+
+        .modal-content {
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .modal-header h4 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--text-muted);
+            padding: 0;
+            line-height: 1;
+        }
+
+        .modal-close:hover {
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+            max-height: calc(90vh - 130px);
+        }
+
+        .modal-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+        }
+
+        .smtp-section {
+            background: var(--bg-tertiary);
+            border-radius: var(--radius);
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+
+        .smtp-section h5 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .settings-section {
+            margin-bottom: 24px;
+        }
+
+        .settings-section h5 {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        @media (max-width: 500px) {
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .file-input-wrapper {
+            position: relative;
+        }
+
+        .file-input-wrapper input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            font-size: 13px;
+            border: 1px dashed var(--border);
+            border-radius: var(--radius);
+            background: var(--bg-tertiary);
+            cursor: pointer;
+        }
+
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 12px 20px;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 500;
+            z-index: 9999;
+            animation: slideIn 0.3s ease;
+        }
+
+        @keyframes slideIn {
+            from {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .chat-widget {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10000;
+        }
+
+        .chat-toggle-btn {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            border: none;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.2s;
+            position: relative;
+        }
+
+        .chat-toggle-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .chat-toggle-btn svg {
+            width: 24px;
+            height: 24px;
+            fill: white;
+        }
+
+        .chat-notification-badge {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            background: var(--danger);
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            min-width: 20px;
+            height: 20px;
+            border-radius: 10px;
+            display: none;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-box {
+            position: absolute;
+            bottom: 70px;
+            right: 0;
+            width: 350px;
+            max-height: 450px;
+            background: var(--bg-primary);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-lg);
+            display: none;
+            flex-direction: column;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .chat-box.open {
+            display: flex;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), #8b5cf6);
+            color: white;
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .chat-header-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .chat-header-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-header-avatar svg {
+            width: 20px;
+            height: 20px;
+            fill: white;
+        }
+
+        .chat-header-text h4 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .chat-header-text span {
+            font-size: 11px;
+            opacity: 0.9;
+        }
+
+        .chat-minimize-btn {
+            background: none;
+            border: none;
+            color: white;
+            cursor: pointer;
+            padding: 4px;
+            opacity: 0.8;
+        }
+
+        .chat-minimize-btn:hover {
+            opacity: 1;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            max-height: 280px;
+            background: var(--bg-secondary);
+        }
+
+        .chat-message {
+            margin-bottom: 10px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .chat-message.sent {
+            align-items: flex-end;
+        }
+
+        .chat-message.received {
+            align-items: flex-start;
+        }
+
+        .chat-bubble {
+            max-width: 80%;
+            padding: 10px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            line-height: 1.4;
+        }
+
+        .chat-message.sent .chat-bubble {
+            background: var(--primary);
+            color: white;
+            border-bottom-right-radius: 4px;
+        }
+
+        .chat-message.received .chat-bubble {
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+            border-bottom-left-radius: 4px;
+        }
+
+        .chat-time {
+            font-size: 10px;
+            color: var(--text-muted);
+            margin-top: 4px;
+            padding: 0 4px;
+        }
+
+        .chat-input-area {
+            padding: 12px;
+            background: var(--bg-primary);
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            font-size: 13px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            outline: none;
+        }
+
+        .chat-input:focus {
+            border-color: var(--primary);
+        }
+
+        .chat-send-btn {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--primary);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-send-btn:hover {
+            background: var(--primary-hover);
+        }
+
+        .chat-send-btn svg {
+            width: 16px;
+            height: 16px;
+            fill: white;
+        }
+
+        .chat-image-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            opacity: 0.6;
+        }
+
+        .chat-image-btn:hover {
+            opacity: 1;
+        }
+
+        .chat-image-btn svg {
+            width: 20px;
+            height: 20px;
+            fill: var(--text-secondary);
+        }
+
+        .chat-bubble img {
+            max-width: 180px;
+            max-height: 180px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .chat-setup-notice {
+            padding: 20px;
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 13px;
+        }
+
+        .pinned-notifications {
+            background: rgba(245, 158, 11, 0.1);
+            border-bottom: 1px solid rgba(245, 158, 11, 0.2);
+            padding: 8px 12px;
+            max-height: 70px;
+            overflow-y: auto;
+        }
+
+        .pinned-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--warning);
+            padding: 3px 0;
+        }
+
+        .pinned-item svg {
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .session-expired-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99999;
+        }
+
+        .session-expired-modal {
+            background: var(--bg-secondary);
+            border-radius: var(--radius-lg);
+            padding: 40px;
+            text-align: center;
+            max-width: 380px;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .session-expired-icon {
+            color: var(--danger);
+            margin-bottom: 20px;
+        }
+
+        .session-expired-modal h3 {
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+
+        .session-expired-modal p {
+            color: var(--text-secondary);
+            font-size: 14px;
+            margin-bottom: 20px;
+        }
+
+        .session-expired-progress {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .session-expired-progress::after {
+            content: '';
+            display: block;
+            height: 100%;
+            background: var(--danger);
+            animation: progressBar 2s linear forwards;
+        }
+
+        @keyframes progressBar {
+            from { width: 0%; }
+            to { width: 100%; }
+        }
+
+        .text-success { color: var(--success); }
+        .text-danger { color: var(--danger); }
+        .text-warning { color: var(--warning); }
+        .text-muted { color: var(--text-muted); }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table th, table td {
+            padding: 10px 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        table th {
+            font-weight: 600;
+            color: var(--text-secondary);
+            background: var(--bg-tertiary);
+        }
+
+        .divider {
+            height: 1px;
+            background: var(--border);
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">H</div>
+                Human Web Sender
+            </div>
+            <div class="header-actions">
+                <a id="adminLink" href="/admin" class="btn btn-secondary btn-sm" style="display: none;">Admin CMS</a>
+                <button class="btn btn-secondary btn-sm theme-toggle" onclick="toggleTheme()">Dark Mode</button>
+                <button class="btn btn-danger btn-sm" onclick="logout()">Logout</button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-container">
+        <div class="sender-section">
+            <div class="update-banner" id="updateMessage"></div>
+            
+            <div class="card">
+                <div class="card-header">
+                    Compose Email
+                    <a href="#" onclick="showSettings(); return false;" class="badge badge-primary">Settings</a>
+                </div>
+                <div class="card-body">
+                    <form id="mailForm" method="POST" enctype="multipart/form-data">
+                        <input type="hidden" name="action" id="action" value="score">
+                        
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Sender Email <small>(pipe-separated, optional if using link)</small></label>
+                                <input type="text" class="form-control" id="senderEmail" name="senderEmail" placeholder="user1@example.com|user2@example.com">
+                            </div>
+                            <div class="form-group">
+                                <label>Sender Name <small>(pipe-separated)</small></label>
+                                <input type="text" class="form-control" id="senderName" name="senderName" placeholder="John Doe|Jane Doe">
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Subject <small>(pipe-separated for rotation)</small></label>
+                            <input type="text" class="form-control" id="subject" name="subject" placeholder="Subject1|Subject2|Subject3">
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Message Letter <button type="button" class="btn btn-secondary btn-xs" onclick="previewMessage()">Preview</button></label>
+                                <textarea name="messageLetter" id="messageLetter" class="form-control textarea-large" placeholder="Enter your email content here..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label>Email List <button type="button" class="btn btn-secondary btn-xs" onclick="showFilterExtract()">Filter/Extract</button></label>
+                                <textarea name="emailList" id="emailList" class="form-control textarea-large" placeholder="recipient1@example.com&#10;recipient2@example.com"></textarea>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Attachments <small>(Multiple)</small></label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" name="attachment[]" id="attachment" multiple>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label>Message Letter Upload <small>(HTML/TXT)</small></label>
+                                <div class="file-input-wrapper">
+                                    <input type="file" name="messageLetterUpload[]" id="messageLetterUpload" multiple accept=".html,.txt">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Message Type</label>
+                                <div class="radio-group">
+                                    <label class="radio-label">
+                                        <input type="radio" name="messageType" value="1" checked> HTML
+                                    </label>
+                                    <label class="radio-label">
+                                        <input type="radio" name="messageType" value="2"> Plain Text
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="select-group">
+                                <div class="form-group">
+                                    <label>Character Set</label>
+                                    <select class="form-control" id="charset" name="charset">
+                                        <option selected>UTF-8</option>
+                                        <option>ISO-8859-1</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label>Encoding</label>
+                                    <select class="form-control" id="encode" name="encode">
+                                        <option selected>8bit</option>
+                                        <option>7bit</option>
+                                        <option>binary</option>
+                                        <option>base64</option>
+                                        <option>quoted-printable</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="actions-row">
+                            <button type="button" class="btn btn-primary" onclick="sendEmails()">Send Emails</button>
+                            <a href="#" onclick="checkSpamScore(); return false;" class="link-btn">Check Spam Score</a>
+                        </div>
+                    </form>
+
+                    <div id="sendResultArea" class="result-area"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="card sidebar-card">
+                <div class="card-header">Server Information</div>
+                <div class="card-body">
+                    <ul class="info-list">
+                        <li>
+                            <span>IP Address:</span>
+                            <strong id="serverIp">Loading...</strong>
+                            <a href="#" onclick="checkBlacklist(getServerIp()); return false;" class="badge badge-primary">Check Blacklist</a>
+                        </li>
+                        <li>
+                            <span>Version:</span>
+                            <strong id="currentVersion">2.2 (Web)</strong>
+                        </li>
+                        <li>
+                            <span>Time:</span>
+                            <strong id="currentTime"></strong>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="card sidebar-card">
+                <div class="card-header">Dynamic Variables</div>
+                <div class="card-body help-section">
+                    <ul class="help-list">
+                        <li><span class="help-code">[-email-]</span> - Recipient Email</li>
+                        <li><span class="help-code">[-emailuser-]</span> - Email Username</li>
+                        <li><span class="help-code">[-emaildomain-]</span> - Email Domain</li>
+                        <li><span class="help-code">[-time-]</span> - Current Date/Time</li>
+                        <li><span class="help-code">[-randomstring-]</span> - Random Alphanumeric</li>
+                        <li><span class="help-code">[-randomnumber-]</span> - Random Number</li>
+                        <li><span class="help-code">[-randomletters-]</span> - Random Letters</li>
+                        <li><span class="help-code">[-randommd5-]</span> - Random MD5 Hash</li>
+                        <li><span class="help-code">[-unsubscribeLink-]</span> - Unsubscribe Link</li>
+                    </ul>
+                    <div class="divider"></div>
+                    <h5>Example</h5>
+                    <p style="font-size: 12px; color: var(--text-secondary);">
+                        For <code>user@domain.com</code>:<br>
+                        <span class="help-code">[-emailuser-]</span> = user<br>
+                        <span class="help-code">[-emaildomain-]</span> = domain.com
+                    </p>
+                </div>
+            </div>
+
+            <div id="resultArea"></div>
+        </div>
+    </main>
+
+    <!-- Filter/Extract Modal -->
+    <div class="modal-overlay" id="filterExtractModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4>Email Filter/Extract</h4>
+                <button class="modal-close" onclick="hideFilterExtract()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Upload File or Paste Text</label>
+                    <input type="file" id="filterFile" onchange="loadFilterFile()" style="margin-bottom: 10px;">
+                    <textarea id="filterEmailList" class="form-control" rows="6" placeholder="Paste emails or text here..."></textarea>
+                </div>
+
+                <div class="settings-section">
+                    <h5>Extract Emails</h5>
+                    <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 10px;">Detect all emails and list them line by line</p>
+                    <button class="btn btn-secondary btn-sm" onclick="extractEmails()">Extract</button>
+                </div>
+
+                <div class="settings-section">
+                    <h5>Validate Emails</h5>
+                    <p style="font-size: 13px; color: var(--text-secondary); margin-bottom: 10px;">Validate emails using Human API</p>
+                    <button class="btn btn-secondary btn-sm" onclick="validateEmails()">Validate</button>
+                </div>
+
+                <div class="settings-section">
+                    <h5>Filter by Keywords</h5>
+                    <div class="form-group">
+                        <label>Keywords <small>(one per line, e.g., gmail.com)</small></label>
+                        <textarea id="keywords" class="form-control" rows="3">gmail.com</textarea>
+                    </div>
+                    <button class="btn btn-secondary btn-sm" onclick="filterEmails()">Filter</button>
+                </div>
+
+                <div class="form-group">
+                    <label>Result</label>
+                    <textarea id="filterResult" class="form-control" rows="5" readonly placeholder="Results will appear here..."></textarea>
+                    <button class="btn btn-primary btn-sm" onclick="downloadFilterResult()" style="margin-top: 10px;">Download</button>
+                    <button class="btn btn-secondary btn-sm" onclick="copyToEmailList()" style="margin-top: 10px;">Copy to Email List</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="hideFilterExtract()">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-overlay" id="settingsModal">
+        <div class="modal-content" style="max-width: 700px;">
+            <div class="modal-header">
+                <h4>Settings</h4>
+                <button class="modal-close" onclick="hideSettings()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="settings-section">
+                    <h5>SMTP Configuration</h5>
+                    <div id="smtpSections"></div>
+                    <button class="btn btn-primary btn-sm" onclick="addSmtpSection()">Add SMTP</button>
+                </div>
+
+                <div class="settings-section">
+                    <h5>Reply-To Settings</h5>
+                    <div class="settings-grid">
+                        <div class="form-group">
+                            <label>Reply-To Name</label>
+                            <input type="text" class="form-control" id="replyToName" placeholder="John Doe">
+                        </div>
+                        <div class="form-group">
+                            <label>Reply-To Email</label>
+                            <input type="email" class="form-control" id="replyToEmail" placeholder="reply@example.com">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h5>Unsubscribe Settings</h5>
+                    <div class="settings-grid">
+                        <div class="form-group">
+                            <label>Unsubscribe Link</label>
+                            <input type="url" class="form-control" id="unsubscribeLink" placeholder="https://example.com/unsubscribe">
+                        </div>
+                        <div class="form-group">
+                            <label>Unsubscribe Email</label>
+                            <input type="email" class="form-control" id="unsubscribeEmail" placeholder="unsubscribe@example.com">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Unsubscribe Script <small>(HTML to append)</small></label>
+                        <textarea class="form-control" id="unsubscribeScript" rows="2" placeholder="<p>Click <a href='[-unsubscribeLink-]'>here</a> to unsubscribe.</p>"></textarea>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h5>Link Sender</h5>
+                    <div class="settings-grid">
+                        <div class="form-group">
+                            <label>Use Link</label>
+                            <select class="form-control" id="useLink">
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Email Sender URL</label>
+                            <input type="url" class="form-control" id="emailSenderUrl" placeholder="https://example.com/send">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h5>Proxy Settings</h5>
+                    <div class="settings-grid">
+                        <div class="form-group">
+                            <label>Proxy Type</label>
+                            <select class="form-control" id="proxyType">
+                                <option value="socks5">SOCKS5</option>
+                                <option value="http">HTTP</option>
+                                <option value="https">HTTPS</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Proxy <small>(host:port@user:pass)</small></label>
+                            <input type="text" class="form-control" id="proxy" placeholder="proxy.example.com:1080@user:pass">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h5>Performance Settings</h5>
+                    <div class="settings-grid">
+                        <div class="form-group">
+                            <label>Sleep Time (seconds)</label>
+                            <input type="number" class="form-control" id="sleepTime" placeholder="10" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Max Retries</label>
+                            <input type="number" class="form-control" id="maxRetries" placeholder="3" min="0">
+                        </div>
+                        <div class="form-group">
+                            <label>Multi-Threading</label>
+                            <select class="form-control" id="useMultiThreading">
+                                <option value="no">No</option>
+                                <option value="yes">Yes</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Max Threads</label>
+                            <input type="number" class="form-control" id="maxThreads" placeholder="5" min="1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="settings-section">
+                    <h5>AI Assistant</h5>
+                    <div class="form-group">
+                        <label>Prompt/Instructions</label>
+                        <textarea class="form-control" id="aiPrompt" rows="3" placeholder="Generate a Google template security email | Create 4 subjects for this letter"></textarea>
+                        <small style="color: var(--text-muted);">Examples: "Generate a letter about account verification" | "Create 5 subjects for the existing letter"</small>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="hideSettings()">Cancel</button>
+                <button class="btn btn-success" onclick="saveSettings()" id="saveSettingsBtn">
+                    <span id="saveSettingsText">Save Settings</span>
+                    <span id="saveSettingsSpinner" style="display: none;">Processing...</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function isValidEmail(email) {
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+        }
+
+        function randString(chars) {
+            const length = Math.floor(Math.random() * (25 - 12 + 1)) + 12;
+            let result = '';
+            for (let i = 0; i < length; i++) {
+                result += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+            return result;
+        }
+
+        function md5(string) {
+            return btoa(string).slice(0, 32);
+        }
+
+        function leafClear(text, email) {
+            const [emailuser, emaildomain] = email.split('@');
+            const settings = JSON.parse(localStorage.getItem('smtpSettings') || '{}');
+            return text
+                .replace(/\[-time-\]/g, new Date().toLocaleString())
+                .replace(/\[-email-\]/g, email)
+                .replace(/\[-emailuser-\]/g, emailuser || '')
+                .replace(/\[-emaildomain-\]/g, emaildomain || '')
+                .replace(/\[-randomletters-\]/g, randString('abcdefghijklmnopqrstuvwxyz'))
+                .replace(/\[-randomstring-\]/g, randString('abcdefghijklmnopqrstuvwxyz0123456789'))
+                .replace(/\[-randomnumber-\]/g, randString('0123456789'))
+                .replace(/\[-randommd5-\]/g, md5(randString('abcdefghijklmnopqrstuvwxyz0123456789')))
+                .replace(/\[-unsubscribeLink-\]/g, settings.unsubscribeLink || '');
+        }
+
+        function toggleTheme() {
+            const body = document.body;
+            const currentTheme = body.getAttribute('data-theme') || 'light';
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            body.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateThemeButtonText();
+        }
+
+        function updateThemeButtonText() {
+            const button = document.querySelector('.theme-toggle');
+            const currentTheme = document.body.getAttribute('data-theme') || 'light';
+            button.textContent = currentTheme === 'light' ? 'Dark Mode' : 'Light Mode';
+        }
+
+        async function logout() {
+            try {
+                const response = await fetch('/api/logout', { method: 'POST' });
+                if (response.ok) {
+                    window.location.href = '/login.html';
+                }
+            } catch (error) {
+                window.location.href = '/login.html';
+            }
+        }
+
+        function loadTheme() {
+            const savedTheme = localStorage.getItem('theme') || 'light';
+            document.body.setAttribute('data-theme', savedTheme);
+            updateThemeButtonText();
+        }
+
+        function saveFormData() {
+            const formData = {
+                senderEmail: document.getElementById('senderEmail')?.value || '',
+                senderName: document.getElementById('senderName')?.value || '',
+                subject: document.getElementById('subject')?.value || '',
+                messageLetter: document.getElementById('messageLetter')?.value || '',
+                emailList: document.getElementById('emailList')?.value || '',
+                messageType: document.querySelector('input[name="messageType"]:checked')?.value || '1',
+                charset: document.getElementById('charset')?.value || 'UTF-8',
+                encode: document.getElementById('encode')?.value || '8bit'
+            };
+            localStorage.setItem('emailFormData', JSON.stringify(formData));
+        }
+
+        function restoreFormData() {
+            const saved = localStorage.getItem('emailFormData');
+            if (!saved) return;
+
+            try {
+                const formData = JSON.parse(saved);
+                if (formData.senderEmail) document.getElementById('senderEmail').value = formData.senderEmail;
+                if (formData.senderName) document.getElementById('senderName').value = formData.senderName;
+                if (formData.subject) document.getElementById('subject').value = formData.subject;
+                if (formData.messageLetter) document.getElementById('messageLetter').value = formData.messageLetter;
+                if (formData.emailList) document.getElementById('emailList').value = formData.emailList;
+                if (formData.messageType) {
+                    const radio = document.querySelector(`input[name="messageType"][value="${formData.messageType}"]`);
+                    if (radio) radio.checked = true;
+                }
+                if (formData.charset) document.getElementById('charset').value = formData.charset;
+                if (formData.encode) document.getElementById('encode').value = formData.encode;
+            } catch (e) {
+                console.error('Error restoring form data:', e);
+            }
+        }
+
+        function setupFormPersistence() {
+            const formFields = ['senderEmail', 'senderName', 'subject', 'messageLetter', 'emailList', 'charset', 'encode'];
+            formFields.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) {
+                    el.addEventListener('input', saveFormData);
+                    el.addEventListener('change', saveFormData);
+                }
+            });
+
+            document.querySelectorAll('input[name="messageType"]').forEach(radio => {
+                radio.addEventListener('change', saveFormData);
+            });
+        }
+
+        let userPermissions = { canSend: false, canUseAi: false, isAdmin: false, status: 'pending' };
+
+        async function checkUserPermissions() {
+            try {
+                const response = await fetch('/api/check-permission');
+                const data = await response.json();
+                if (data.success) {
+                    userPermissions = data;
+                    updatePermissionUI();
+                }
+            } catch (error) {
+                console.error('Error checking permissions:', error);
+            }
+        }
+
+        function updatePermissionUI() {
+            const adminLink = document.getElementById('adminLink');
+            if (userPermissions.isAdmin && adminLink) {
+                adminLink.style.display = 'inline-flex';
+            }
+        }
+
+        function showSessionExpiredNotification() {
+            const overlay = document.createElement('div');
+            overlay.className = 'session-expired-overlay';
+            overlay.innerHTML = `
+                <div class="session-expired-modal">
+                    <div class="session-expired-icon">
+                        <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="8" x2="12" y2="12"></line>
+                            <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                        </svg>
+                    </div>
+                    <h3>Session Expired</h3>
+                    <p>You have been logged out because another login was detected.</p>
+                    <div class="session-expired-progress"></div>
+                </div>
+            `;
+            document.body.appendChild(overlay);
+
+            setTimeout(() => {
+                window.location.href = '/login.html?error=session_expired';
+            }, 2500);
+        }
+
+        let sessionCheckInterval = setInterval(async () => {
+            try {
+                const response = await fetch('/api/session-check');
+                const data = await response.json();
+                if (!data.valid) {
+                    clearInterval(sessionCheckInterval);
+                    showSessionExpiredNotification();
+                }
+            } catch (error) {}
+        }, 5000);
+
+        window.onload = function() {
+            loadTheme();
+            startPeriodicChecks();
+            restoreFormData();
+            setupFormPersistence();
+            restoreSendingProgress();
+            checkUserPermissions();
+        };
+
+        document.getElementById('currentTime').textContent = new Date().toLocaleString();
+
+        let serverIp = "Unknown";
+        async function fetchServerIp() {
+            try {
+                const response = await fetch('/server-ip');
+                if (!response.ok) throw new Error('Failed to fetch server IP');
+                const data = await response.json();
+                serverIp = data.ip;
+                document.getElementById('serverIp').textContent = serverIp;
+            } catch (error) {
+                console.error('Error fetching server IP:', error);
+                document.getElementById('serverIp').textContent = 'Unknown';
+            }
+        }
+        fetchServerIp();
+
+        function getServerIp() {
+            return serverIp;
+        }
+
+        async function checkImportantUpdates() {
+            try {
+                const response = await fetch('/check-message');
+                if (!response.ok) throw new Error('Failed to fetch message');
+                const data = await response.json();
+                const messageElement = document.getElementById('updateMessage');
+                if (data.message && data.message.trim()) {
+                    messageElement.textContent = `Important: ${data.message}`;
+                    messageElement.style.display = 'block';
+                } else {
+                    messageElement.style.display = 'none';
+                }
+            } catch (error) {
+                document.getElementById('updateMessage').style.display = 'none';
+            }
+        }
+
+        async function checkSoftwareUpdates() {
+            try {
+                const response = await fetch('/check-update');
+                if (!response.ok) throw new Error('Failed to check updates');
+                const data = await response.json();
+                const currentVersion = document.getElementById('currentVersion').textContent.split(' ')[0].trim();
+
+                if (data.update_available && currentVersion !== data.latest_version) {
+                    const confirmUpdate = confirm(`A new version (${data.latest_version}) is available. Current: ${currentVersion}. Download?`);
+                    if (confirmUpdate && data.download_url) {
+                        window.open(data.download_url, '_blank');
+                    }
+                }
+            } catch (error) {}
+        }
+
+        function startPeriodicChecks() {
+            checkImportantUpdates();
+            checkSoftwareUpdates();
+            setInterval(checkImportantUpdates, 30000);
+            setInterval(checkSoftwareUpdates, 3600000);
+        }
+
+        function previewMessage() {
+            const message = document.getElementById('messageLetter').value;
+            const messageType = document.querySelector('input[name="messageType"]:checked').value;
+            const preview = leafClear(message, "user@domain.com");
+            const win = window.open('', '_blank');
+            win.document.write(messageType === "1" ? preview : `<pre>${preview}</pre>`);
+        }
+
+        function showFilterExtract() {
+            document.getElementById('filterExtractModal').classList.add('show');
+        }
+
+        function hideFilterExtract() {
+            document.getElementById('filterExtractModal').classList.remove('show');
+        }
+
+        function loadFilterFile() {
+            const fileInput = document.getElementById('filterFile');
+            const filterEmailList = document.getElementById('filterEmailList');
+            const file = fileInput.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    filterEmailList.value = e.target.result;
+                };
+                reader.readAsText(file);
+            }
+        }
+
+        function extractEmails() {
+            const emailList = document.getElementById('filterEmailList').value.toLowerCase();
+            const emailRegex = /[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,4}/g;
+            const matches = emailList.match(emailRegex) || [];
+            const uniqueEmails = [...new Set(matches.filter(isValidEmail))];
+            document.getElementById('filterResult').value = uniqueEmails.join('\n');
+        }
+
+        async function validateEmails() {
+            const fileInput = document.getElementById('filterFile');
+            const filterResult = document.getElementById('filterResult');
+            filterResult.value = "Validating emails, please wait...";
+
+            if (!fileInput.files.length) {
+                filterResult.value = "Error: Please upload a text file containing emails.";
+                return;
+            }
+
+            const formData = new FormData();
+            formData.append('emailFile', fileInput.files[0]);
+
+            try {
+                const response = await fetch('/validate-emails', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Server responded with status: ${response.status}`);
+                }
+
+                const result = await response.json();
+                filterResult.value = result.resultText;
+            } catch (error) {
+                filterResult.value = `Error: Failed to validate emails. ${error.message}`;
+            }
+        }
+
+        function filterEmails() {
+            const emailList = document.getElementById('filterEmailList').value.toLowerCase().split('\n');
+            const keywords = document.getElementById('keywords').value.toLowerCase().split('\n').filter(k => k.trim());
+            const filtered = emailList.filter(email =>
+                isValidEmail(email) && keywords.some(keyword => email.includes(keyword.trim()))
+            );
+            document.getElementById('filterResult').value = filtered.join('\n');
+        }
+
+        function downloadFilterResult() {
+            const result = document.getElementById('filterResult').value;
+            const blob = new Blob([result], { type: 'text/plain' });
+            const link = document.createElement('a');
+            link.href = URL.createObjectURL(blob);
+            link.download = `emails_${Date.now()}.txt`;
+            link.click();
+        }
+
+        function copyToEmailList() {
+            const result = document.getElementById('filterResult').value;
+            document.getElementById('emailList').value = result;
+            hideFilterExtract();
+            showToast('Copied to email list!', 'success');
+        }
+
+        async function checkBlacklist(ip) {
+            document.getElementById('resultArea').innerHTML = '<div class="result-container"><div class="loading-message"><div class="spinner"></div>Checking blacklist status...</div></div>';
+            try {
+                const response = await fetch(`/check-blacklist/${ip}`);
+                if (!response.ok) throw new Error('Failed to fetch blacklist status');
+                const data = await response.json();
+                const blacklistStatus = data.blacklist_status;
+                let resultHtml = `<div class="card"><div class="card-header">Blacklist Check: ${data.ip}</div><div class="card-body"><table><thead><tr><th>Blacklist</th><th>Status</th></tr></thead><tbody>`;
+                for (const [dnsbl, status] of Object.entries(blacklistStatus)) {
+                    const color = status === "Listed" ? "text-danger" : status === "Clean" ? "text-success" : "text-warning";
+                    resultHtml += `<tr><td>${dnsbl}</td><td><span class="${color}">${status}</span></td></tr>`;
+                }
+                resultHtml += '</tbody></table></div></div>';
+                document.getElementById('resultArea').innerHTML = resultHtml;
+            } catch (error) {
+                document.getElementById('resultArea').innerHTML = '<div class="alert alert-danger">Failed to check blacklist status. Please try again.</div>';
+            }
+        }
+
+        let uploadedMessages = [];
+        let uploadPromises = [];
+
+        document.getElementById('messageLetterUpload').addEventListener('change', function(e) {
+            uploadedMessages = [];
+            uploadPromises = [];
+            const files = e.target.files;
+            for (let file of files) {
+                const reader = new FileReader();
+                const promise = new Promise((resolve) => {
+                    reader.onload = function(event) {
+                        uploadedMessages.push(event.target.result);
+                        resolve();
+                    };
+                    reader.readAsText(file);
+                });
+                uploadPromises.push(promise);
+            }
+        });
+
+        let isSending = false;
+        let sendingSessionId = null;
+
+        function saveSendingProgress(sessionId, currentIndex, totalCount, resultsHtml, successCount) {
+            const progress = {
+                sessionId,
+                currentIndex,
+                totalCount,
+                resultsHtml,
+                successCount,
+                timestamp: Date.now()
+            };
+            localStorage.setItem('sendingProgress', JSON.stringify(progress));
+        }
+
+        function clearSendingProgress() {
+            localStorage.removeItem('sendingProgress');
+            sendingSessionId = null;
+        }
+
+        function restoreSendingProgress() {
+            const saved = localStorage.getItem('sendingProgress');
+            if (!saved) return;
+
+            try {
+                const progress = JSON.parse(saved);
+                if (Date.now() - progress.timestamp > 3600000) {
+                    clearSendingProgress();
+                    return;
+                }
+
+                const sendResultArea = document.getElementById('sendResultArea');
+                if (progress.currentIndex < progress.totalCount) {
+                    sendResultArea.innerHTML = `
+                        <div class="result-container">
+                            <div class="alert alert-warning">
+                                <strong>Previous sending was interrupted!</strong><br>
+                                Progress: ${progress.currentIndex}/${progress.totalCount} emails (${progress.successCount} successful)<br>
+                                <button class="btn btn-primary btn-sm" onclick="resumeSending()" style="margin-top:10px;">Resume</button>
+                                <button class="btn btn-secondary btn-sm" onclick="clearSendingProgress(); document.getElementById('sendResultArea').innerHTML='';" style="margin-top:10px;">Clear</button>
+                            </div>
+                            <div id="emailResults">${progress.resultsHtml || ''}</div>
+                        </div>`;
+                } else {
+                    sendResultArea.innerHTML = `<div class="result-container"><div class="alert alert-success">Completed: ${progress.successCount}/${progress.totalCount} emails sent successfully</div><div id="emailResults">${progress.resultsHtml || ''}</div></div>`;
+                    clearSendingProgress();
+                }
+            } catch (e) {
+                clearSendingProgress();
+            }
+        }
+
+        async function resumeSending() {
+            const saved = localStorage.getItem('sendingProgress');
+            if (!saved) return;
+
+            try {
+                const progress = JSON.parse(saved);
+                sendingSessionId = progress.sessionId;
+                await sendEmails(progress.currentIndex, progress.successCount, progress.resultsHtml);
+            } catch (e) {
+                console.error('Error resuming:', e);
+                clearSendingProgress();
+            }
+        }
+
+        async function sendEmails(startIndex = 0, initialSuccessCount = 0, initialResultsHtml = '') {
+            if (isSending) return;
+
+            if (!userPermissions.canSend && !userPermissions.isAdmin) {
+                document.getElementById('sendResultArea').innerHTML = '<div class="alert alert-danger">Your account is not authorized to send emails. Please contact admin.</div>';
+                return;
+            }
+
+            isSending = true;
+            sendingSessionId = sendingSessionId || Date.now().toString();
+
+            const sendResultArea = document.getElementById('sendResultArea');
+            sendResultArea.innerHTML = `<div class="result-container"><div class="loading-message"><div class="spinner"></div>Sending emails...</div><div id="emailResults">${initialResultsHtml}</div></div>`;
+
+            try {
+                const emailList = document.getElementById('emailList').value.split('\n').filter(e => e.trim());
+                const senderEmails = document.getElementById('senderEmail').value.split('|').filter(e => e.trim());
+                const senderNames = document.getElementById('senderName').value.split('|').filter(n => n.trim());
+                const subjects = document.getElementById('subject').value.split('|').filter(s => s.trim());
+                let mainMessageLetter = document.getElementById('messageLetter').value;
+                const messageType = document.querySelector('input[name="messageType"]:checked').value;
+                const charset = document.getElementById('charset').value;
+                const encoding = document.getElementById('encode').value;
+                const settings = JSON.parse(localStorage.getItem('smtpSettings') || '{}');
+                const sleepTime = parseInt(settings.sleepTime) || 0;
+                const useMultiThreading = settings.useMultiThreading === 'yes';
+                const maxThreads = parseInt(settings.maxThreads) || 1;
+
+                if (!mainMessageLetter.trim() && uploadedMessages.length === 0) {
+                    sendResultArea.innerHTML = '<div class="alert alert-danger">No message provided. Please enter a message or upload a file.</div>';
+                    isSending = false;
+                    return;
+                }
+
+                if (!mainMessageLetter.trim() && uploadedMessages.length > 0) {
+                    mainMessageLetter = "Uploaded message provided";
+                }
+
+                if (subjects.length === 0) {
+                    sendResultArea.innerHTML = '<div class="alert alert-danger">Subject is required. Please provide at least one subject.</div>';
+                    isSending = false;
+                    return;
+                }
+
+                if (senderNames.length === 0) {
+                    sendResultArea.innerHTML = '<div class="alert alert-danger">Sender Name is required.</div>';
+                    isSending = false;
+                    return;
+                }
+
+                if (settings.useLink === 'yes' && !settings.emailSenderUrl) {
+                    sendResultArea.innerHTML = '<div class="alert alert-danger">Email Sender URL is required when Use Link is enabled.</div>';
+                    isSending = false;
+                    return;
+                }
+
+                if (settings.useLink !== 'yes' && senderEmails.length === 0) {
+                    sendResultArea.innerHTML = '<div class="alert alert-danger">Sender Email is required when Use Link is disabled.</div>';
+                    isSending = false;
+                    return;
+                }
+
+                if (uploadPromises.length > 0) {
+                    await Promise.all(uploadPromises);
+                }
+
+                const emailResults = document.getElementById('emailResults');
+                let totalSuccessCount = initialSuccessCount;
+
+                saveSendingProgress(sendingSessionId, startIndex, emailList.length, emailResults.innerHTML, totalSuccessCount);
+
+                const sendEmail = async (email, index) => {
+                    const formData = new FormData();
+                    const dataPayload = {
+                        recipientEmails: email,
+                        fromEmails: senderEmails.join('\n'),
+                        senderNames: senderNames.join('\n'),
+                        subjects: subjects.join('\n'),
+                        mainMessageLetter: mainMessageLetter,
+                        messages: uploadedMessages,
+                        smtps: settings.smtps || [],
+                        globalSettings: settings,
+                        messageType: messageType,
+                        charset: charset,
+                        encoding: encoding
+                    };
+                    formData.append('formData', JSON.stringify(dataPayload));
+
+                    const attachments = document.getElementById('attachment').files;
+                    for (let j = 0; j < attachments.length; j++) {
+                        formData.append('attachments', attachments[j]);
+                    }
+
+                    try {
+                        const response = await fetch('/send-email', {
+                            method: 'POST',
+                            body: formData,
+                            signal: AbortSignal.timeout(30000)
+                        });
+
+                        if (!response.ok) {
+                            const errorData = await response.json();
+                            throw new Error(errorData.resultHtml || 'Unknown error');
+                        }
+
+                        const result = await response.json();
+                        totalSuccessCount += (result.successCount || 0);
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'result-item';
+                        resultItem.innerHTML = `<span>${email}</span><span class="label label-success">Sent</span>`;
+                        emailResults.appendChild(resultItem);
+                        return true;
+                    } catch (error) {
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'result-item';
+                        resultItem.innerHTML = `<span>${email}</span><span class="label label-danger">${isValidEmail(email) ? 'Failed' : 'Invalid'}</span>`;
+                        emailResults.appendChild(resultItem);
+                        return false;
+                    }
+                };
+
+                if (useMultiThreading && maxThreads > 1) {
+                    for (let i = startIndex; i < emailList.length; i += maxThreads) {
+                        const batch = emailList.slice(i, Math.min(i + maxThreads, emailList.length));
+                        await Promise.all(batch.map((email, idx) => sendEmail(email.trim(), i + idx)));
+                        saveSendingProgress(sendingSessionId, i + batch.length, emailList.length, emailResults.innerHTML, totalSuccessCount);
+                        if (i + maxThreads < emailList.length && sleepTime > 0) {
+                            await new Promise(resolve => setTimeout(resolve, sleepTime * 1000));
+                        }
+                    }
+                } else {
+                    for (let i = startIndex; i < emailList.length; i++) {
+                        await sendEmail(emailList[i].trim(), i);
+                        saveSendingProgress(sendingSessionId, i + 1, emailList.length, emailResults.innerHTML, totalSuccessCount);
+                        if (i < emailList.length - 1 && sleepTime > 0) {
+                            await new Promise(resolve => setTimeout(resolve, sleepTime * 1000));
+                        }
+                    }
+                }
+
+                clearSendingProgress();
+                sendResultArea.innerHTML = `<div class="result-container"><div class="alert alert-success">Total Sent: ${totalSuccessCount}/${emailList.length}</div>${emailResults.innerHTML}</div>`;
+            } catch (error) {
+                console.error('Send error:', error);
+                sendResultArea.innerHTML = '<div class="alert alert-danger">Failed to send emails. Please try again.</div>';
+            } finally {
+                isSending = false;
+            }
+        }
+
+        async function checkSpamScore() {
+            document.getElementById('sendResultArea').innerHTML = '<div class="result-container"><div class="loading-message"><div class="spinner"></div>Checking spam score...</div></div>';
+
+            const senderEmails = document.getElementById('senderEmail').value.split('|').filter(e => e.trim());
+            const senderNames = document.getElementById('senderName').value.split('|').filter(n => n.trim());
+            const subjects = document.getElementById('subject').value.split('|').filter(s => s.trim());
+            const mainMessageLetter = document.getElementById('messageLetter').value;
+            const settings = JSON.parse(localStorage.getItem('smtpSettings') || '{}');
+
+            const senderEmail = senderEmails.length > 0 ? senderEmails[0] : '';
+            const senderName = senderNames.length > 0 ? senderNames[0] : '';
+            const subject = subjects.length > 0 ? subjects[0] : '';
+
+            if (!subject || !mainMessageLetter) {
+                document.getElementById('sendResultArea').innerHTML = '<div class="alert alert-danger">Subject and message are required for spam check.</div>';
+                return;
+            }
+
+            try {
+                const response = await fetch('/check-spam-score', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        email_content: mainMessageLetter,
+                        sender_email: senderEmail,
+                        sender_name: senderName,
+                        subject: subject,
+                        has_unsubscribe_link: settings.unsubscribeLink ? 'yes' : 'no',
+                        has_unsubscribe_email: settings.unsubscribeEmail ? 'yes' : 'no'
+                    })
+                });
+
+                if (!response.ok) throw new Error('Failed to check spam score');
+                const data = await response.json();
+
+                let resultHtml = '<div class="card"><div class="card-header">Spam Score Analysis</div><div class="card-body">';
+                resultHtml += `<p><strong>Score:</strong> <span class="${data.spam_score > 5 ? 'text-danger' : data.spam_score > 3 ? 'text-warning' : 'text-success'}">${data.spam_score || 0}/10</span></p>`;
+                
+                if (data.issues && data.issues.length > 0) {
+                    resultHtml += '<p><strong>Issues Found:</strong></p><ul>';
+                    data.issues.forEach(issue => {
+                        resultHtml += `<li>${issue}</li>`;
+                    });
+                    resultHtml += '</ul>';
+                }
+                
+                if (data.suggestions && data.suggestions.length > 0) {
+                    resultHtml += '<p><strong>Suggestions:</strong></p><ul>';
+                    data.suggestions.forEach(suggestion => {
+                        resultHtml += `<li>${suggestion}</li>`;
+                    });
+                    resultHtml += '</ul>';
+                }
+                
+                resultHtml += '</div></div>';
+                document.getElementById('sendResultArea').innerHTML = resultHtml;
+            } catch (error) {
+                document.getElementById('sendResultArea').innerHTML = '<div class="alert alert-danger">Failed to check spam score. Please try again.</div>';
+            }
+        }
+
+        let smtpCounter = 0;
+        let originalSettings = {};
+
+        function showSettings() {
+            originalSettings = JSON.parse(localStorage.getItem('smtpSettings') || '{}');
+            loadSettings();
+            document.getElementById('settingsModal').classList.add('show');
+        }
+
+        function hideSettings() {
+            document.getElementById('settingsModal').classList.remove('show');
+        }
+
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem('smtpSettings') || '{}');
+            document.getElementById('smtpSections').innerHTML = '';
+            smtpCounter = 0;
+
+            const smtps = settings.smtps || [];
+            smtps.forEach(smtp => addSmtpSection(smtp));
+
+            document.getElementById('replyToName').value = settings.replyToName || '';
+            document.getElementById('replyToEmail').value = settings.replyToEmail || '';
+            document.getElementById('unsubscribeLink').value = settings.unsubscribeLink || '';
+            document.getElementById('unsubscribeEmail').value = settings.unsubscribeEmail || '';
+            document.getElementById('unsubscribeScript').value = settings.unsubscribeScript || '';
+            document.getElementById('useLink').value = settings.useLink || 'no';
+            document.getElementById('emailSenderUrl').value = settings.emailSenderUrl || '';
+            document.getElementById('proxyType').value = settings.proxyType || 'socks5';
+            document.getElementById('proxy').value = settings.proxy || '';
+            document.getElementById('sleepTime').value = settings.sleepTime || '';
+            document.getElementById('useMultiThreading').value = settings.useMultiThreading || 'no';
+            document.getElementById('maxThreads').value = settings.maxThreads || '';
+            document.getElementById('maxRetries').value = settings.maxRetries || '';
+            document.getElementById('aiPrompt').value = '';
+        }
+
+        function addSmtpSection(smtpData = {}) {
+            smtpCounter++;
+            const smtpId = `smtp-${smtpCounter}`;
+            const smtpSection = document.createElement('div');
+            smtpSection.className = 'smtp-section';
+            smtpSection.id = smtpId;
+            smtpSection.innerHTML = `
+                <h5>SMTP #${smtpCounter} <button class="btn btn-danger btn-xs" onclick="removeSmtpSection('${smtpId}')">Remove</button></h5>
+                <div class="settings-grid">
+                    <div class="form-group">
+                        <label>Server</label>
+                        <input type="text" class="form-control" id="${smtpId}-server" placeholder="smtp.example.com" value="${smtpData.server || ''}">
+                    </div>
+                    <div class="form-group">
+                        <label>Port</label>
+                        <input type="number" class="form-control" id="${smtpId}-port" placeholder="587" value="${smtpData.port || ''}">
+                    </div>
+                    <div class="form-group">
+                        <label>Email <span style="color: var(--danger);">*</span></label>
+                        <input type="email" class="form-control" id="${smtpId}-email" placeholder="user@example.com" value="${smtpData.email || ''}" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Password <span style="color: var(--danger);">*</span></label>
+                        <input type="password" class="form-control" id="${smtpId}-password" placeholder="Password" value="${smtpData.password || ''}" required>
+                    </div>
+                </div>
+            `;
+            document.getElementById('smtpSections').appendChild(smtpSection);
+        }
+
+        function removeSmtpSection(smtpId) {
+            const section = document.getElementById(smtpId);
+            if (section) section.remove();
+        }
+
+        async function saveSettings() {
+            const smtps = [];
+            const smtpSections = document.querySelectorAll('.smtp-section');
+            smtpSections.forEach(section => {
+                const id = section.id;
+                smtps.push({
+                    server: document.getElementById(`${id}-server`)?.value || '',
+                    port: document.getElementById(`${id}-port`)?.value || '',
+                    email: document.getElementById(`${id}-email`)?.value || '',
+                    password: document.getElementById(`${id}-password`)?.value || ''
+                });
+            });
+
+            const settings = {
+                smtps,
+                replyToName: document.getElementById('replyToName').value,
+                replyToEmail: document.getElementById('replyToEmail').value,
+                unsubscribeLink: document.getElementById('unsubscribeLink').value,
+                unsubscribeEmail: document.getElementById('unsubscribeEmail').value,
+                unsubscribeScript: document.getElementById('unsubscribeScript').value,
+                useLink: document.getElementById('useLink').value,
+                emailSenderUrl: document.getElementById('emailSenderUrl').value,
+                proxyType: document.getElementById('proxyType').value,
+                proxy: document.getElementById('proxy').value,
+                sleepTime: document.getElementById('sleepTime').value,
+                useMultiThreading: document.getElementById('useMultiThreading').value,
+                maxThreads: document.getElementById('maxThreads').value,
+                maxRetries: document.getElementById('maxRetries').value,
+                smtpRetries: document.getElementById('maxRetries').value
+            };
+
+            const aiPrompt = document.getElementById('aiPrompt').value.trim();
+            if (aiPrompt) {
+                await processAIGeneration(aiPrompt);
+            }
+
+            localStorage.setItem('smtpSettings', JSON.stringify(settings));
+            originalSettings = settings;
+            hideSettings();
+            showToast('Settings saved successfully!', 'success');
+        }
+
+        async function processAIGeneration(prompt) {
+            const btn = document.getElementById('saveSettingsBtn');
+            const textSpan = document.getElementById('saveSettingsText');
+            const spinnerSpan = document.getElementById('saveSettingsSpinner');
+
+            btn.disabled = true;
+            textSpan.style.display = 'none';
+            spinnerSpan.style.display = 'inline';
+
+            try {
+                const existingLetter = document.getElementById('messageLetter').value.trim();
+                const response = await fetch('/generate-letter', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ prompt, existingLetter })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    let changes = [];
+
+                    if (data.letter) {
+                        document.getElementById('messageLetter').value = data.letter;
+                        changes.push('letter');
+                    }
+
+                    if (data.subjects) {
+                        document.getElementById('subject').value = data.subjects;
+                        changes.push('subjects');
+                    } else if (data.subject) {
+                        document.getElementById('subject').value = data.subject;
+                        changes.push('subject');
+                    }
+
+                    if (data.senderNames) {
+                        document.getElementById('senderName').value = data.senderNames;
+                        changes.push('sender names');
+                    } else if (data.senderName) {
+                        document.getElementById('senderName').value = data.senderName;
+                        changes.push('sender name');
+                    }
+
+                    saveFormData();
+
+                    if (changes.length > 0) {
+                        showToast(`Generated: ${changes.join(', ')}`, 'success');
+                    }
+                } else {
+                    showToast(data.error || 'AI generation failed', 'danger');
+                }
+            } catch (error) {
+                showToast('AI generation failed. Please try again.', 'danger');
+            } finally {
+                btn.disabled = false;
+                textSpan.style.display = 'inline';
+                spinnerSpan.style.display = 'none';
+            }
+        }
+
+        function showToast(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `toast alert-${type}`;
+            toast.textContent = message;
+            document.body.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        const chatWidget = {
+            messages: [],
+            lastUpdateId: 0,
+            pollInterval: null,
+            userId: null,
+            unreadCount: 0,
+            serverConfigured: true,
+            pinnedNotifications: [],
+
+            async init() {
+                try {
+                    const response = await fetch('/telegram/status');
+                    const data = await response.json();
+                    this.serverConfigured = data.configured;
+                    this.userId = data.userId || `user_${Math.random().toString(36).substr(2, 9)}`;
+
+                    if (!this.serverConfigured) {
+                        document.getElementById('chatSetupNotice').style.display = 'block';
+                        document.getElementById('chatContent').style.display = 'none';
+                    } else {
+                        const savedMessages = localStorage.getItem('chatMessages');
+                        if (savedMessages) {
+                            this.messages = JSON.parse(savedMessages);
+                            this.renderMessages();
+                        }
+                        this.lastUpdateId = parseInt(localStorage.getItem('chatLastUpdateId') || '0');
+                        this.startPolling();
+                    }
+                } catch (error) {
+                    console.error('Chat init error:', error);
+                }
+            },
+
+            toggle() {
+                const chatBox = document.getElementById('chatBox');
+                chatBox.classList.toggle('open');
+                if (chatBox.classList.contains('open')) {
+                    this.unreadCount = 0;
+                    this.updateBadge();
+                    document.getElementById('chatInput').focus();
+                }
+            },
+
+            async sendMessage() {
+                const input = document.getElementById('chatInput');
+                const text = input.value.trim();
+                if (!text) return;
+
+                const msg = {
+                    id: Date.now(),
+                    text,
+                    type: 'sent',
+                    time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+                };
+                this.messages.push(msg);
+                this.saveMessages();
+                this.renderMessages();
+                input.value = '';
+
+                try {
+                    await fetch('/telegram/send', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ message: text, userId: this.userId })
+                    });
+                } catch (error) {
+                    console.error('Failed to send message:', error);
+                }
+            },
+
+            async sendImage(input) {
+                const file = input.files[0];
+                if (!file) return;
+
+                const reader = new FileReader();
+                reader.onload = async (e) => {
+                    const base64 = e.target.result;
+                    const msg = {
+                        id: Date.now(),
+                        image: base64,
+                        type: 'sent',
+                        time: new Date().toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+                    };
+                    this.messages.push(msg);
+                    this.saveMessages();
+                    this.renderMessages();
+
+                    try {
+                        await fetch('/telegram/send-image', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ image: base64, userId: this.userId })
+                        });
+                    } catch (error) {
+                        console.error('Failed to send image:', error);
+                    }
+                };
+                reader.readAsDataURL(file);
+                input.value = '';
+            },
+
+            async pollMessages() {
+                if (!this.serverConfigured) return;
+
+                try {
+                    const response = await fetch('/telegram/updates', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            userId: this.userId,
+                            lastUpdateId: this.lastUpdateId
+                        })
+                    });
+                    const data = await response.json();
+
+                    if (data.pinnedNotifications) {
+                        const newPins = JSON.stringify(data.pinnedNotifications);
+                        const oldPins = JSON.stringify(this.pinnedNotifications);
+                        if (newPins !== oldPins) {
+                            this.pinnedNotifications = data.pinnedNotifications;
+                            this.renderPinnedNotifications();
+                        }
+                    }
+
+                    if (data.success && data.messages && data.messages.length > 0) {
+                        const chatBox = document.getElementById('chatBox');
+                        const isOpen = chatBox.classList.contains('open');
+
+                        data.messages.forEach(msg => {
+                            if (msg.update_id > this.lastUpdateId) {
+                                this.lastUpdateId = msg.update_id;
+                                const msgObj = {
+                                    id: msg.message_id,
+                                    type: 'received',
+                                    time: new Date(msg.date * 1000).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'})
+                                };
+                                if (msg.image) {
+                                    msgObj.image = msg.image;
+                                } else {
+                                    msgObj.text = msg.text;
+                                }
+                                this.messages.push(msgObj);
+
+                                if (!isOpen) {
+                                    this.unreadCount++;
+                                    this.playNotificationSound();
+                                }
+                            }
+                        });
+
+                        localStorage.setItem('chatLastUpdateId', this.lastUpdateId.toString());
+                        this.saveMessages();
+                        this.renderMessages();
+                        this.updateBadge();
+                    }
+                } catch (error) {
+                    console.error('Failed to poll messages:', error);
+                }
+            },
+
+            startPolling() {
+                this.pollMessages();
+                this.pollInterval = setInterval(() => this.pollMessages(), 5000);
+            },
+
+            renderPinnedNotifications() {
+                let container = document.getElementById('pinnedNotifications');
+                if (!container) {
+                    const chatContent = document.getElementById('chatContent');
+                    container = document.createElement('div');
+                    container.id = 'pinnedNotifications';
+                    container.className = 'pinned-notifications';
+                    chatContent.insertBefore(container, chatContent.firstChild);
+                }
+
+                if (this.pinnedNotifications.length === 0) {
+                    container.style.display = 'none';
+                    return;
+                }
+
+                container.style.display = 'block';
+                container.innerHTML = this.pinnedNotifications.map(pin => `
+                    <div class="pinned-item">
+                        <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor"><path d="M16 12V4h1V2H7v2h1v8l-2 2v2h5.2v6h1.6v-6H18v-2l-2-2z"/></svg>
+                        <span>${this.escapeHtml(pin.text)}</span>
+                    </div>
+                `).join('');
+            },
+
+            playNotificationSound() {
+                try {
+                    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    const oscillator = audioContext.createOscillator();
+                    const gainNode = audioContext.createGain();
+                    oscillator.connect(gainNode);
+                    gainNode.connect(audioContext.destination);
+                    oscillator.frequency.value = 800;
+                    oscillator.type = 'sine';
+                    gainNode.gain.setValueAtTime(0.3, audioContext.currentTime);
+                    gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.3);
+                    oscillator.start(audioContext.currentTime);
+                    oscillator.stop(audioContext.currentTime + 0.3);
+                } catch (e) {}
+            },
+
+            updateBadge() {
+                const badge = document.getElementById('chatBadge');
+                if (this.unreadCount > 0) {
+                    badge.textContent = this.unreadCount > 9 ? '9+' : this.unreadCount;
+                    badge.style.display = 'flex';
+                } else {
+                    badge.style.display = 'none';
+                }
+            },
+
+            saveMessages() {
+                const recentMessages = this.messages.slice(-50);
+                localStorage.setItem('chatMessages', JSON.stringify(recentMessages));
+            },
+
+            renderMessages() {
+                const container = document.getElementById('chatMessages');
+                container.innerHTML = this.messages.slice(-50).map(msg => {
+                    let content = '';
+                    if (msg.image) {
+                        content = `<img src="${msg.image}" onclick="window.open(this.src, '_blank')" alt="Image">`;
+                    } else if (msg.text) {
+                        content = this.escapeHtml(msg.text);
+                    }
+                    return `
+                        <div class="chat-message ${msg.type}">
+                            <div class="chat-bubble">${content}</div>
+                            <span class="chat-time">${msg.time}</span>
+                        </div>
+                    `;
+                }).join('');
+                this.scrollToBottom();
+            },
+
+            scrollToBottom() {
+                const container = document.getElementById('chatMessages');
+                container.scrollTop = container.scrollHeight;
+            },
+
+            escapeHtml(text) {
+                const div = document.createElement('div');
+                div.textContent = text;
+                return div.innerHTML;
+            },
+
+            handleKeyPress(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    this.sendMessage();
+                }
+            }
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            chatWidget.init();
+        });
+    </script>
+
+    <!-- Chat Widget -->
+    <div class="chat-widget">
+        <div class="chat-box" id="chatBox">
+            <div class="chat-header">
+                <div class="chat-header-info">
+                    <div class="chat-header-avatar">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 3c1.66 0 3 1.34 3 3s-1.34 3-3 3-3-1.34-3-3 1.34-3 3-3zm0 14.2c-2.5 0-4.71-1.28-6-3.22.03-1.99 4-3.08 6-3.08 1.99 0 5.97 1.09 6 3.08-1.29 1.94-3.5 3.22-6 3.22z"/></svg>
+                    </div>
+                    <div class="chat-header-text">
+                        <h4>Admin Support</h4>
+                        <span>Via Telegram</span>
+                    </div>
+                </div>
+                <button class="chat-minimize-btn" onclick="chatWidget.toggle()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M19 13H5v-2h14v2z"/></svg>
+                </button>
+            </div>
+            <div id="chatSetupNotice" class="chat-setup-notice" style="display: none;">
+                <p>Chat is not configured yet.</p>
+                <p>Admin needs to set TELEGRAM_BOT_TOKEN and TELEGRAM_CHAT_ID.</p>
+            </div>
+            <div id="chatContent" style="display: flex; flex-direction: column; flex: 1;">
+                <div class="chat-messages" id="chatMessages"></div>
+                <div class="chat-input-area">
+                    <input type="file" id="chatImageInput" accept="image/*" style="display:none" onchange="chatWidget.sendImage(this)">
+                    <button class="chat-image-btn" onclick="document.getElementById('chatImageInput').click()">
+                        <svg viewBox="0 0 24 24"><path d="M21 19V5c0-1.1-.9-2-2-2H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2zM8.5 13.5l2.5 3.01L14.5 12l4.5 6H5l3.5-4.5z"/></svg>
+                    </button>
+                    <input type="text" class="chat-input" id="chatInput" placeholder="Type a message..." onkeypress="chatWidget.handleKeyPress(event)">
+                    <button class="chat-send-btn" onclick="chatWidget.sendMessage()">
+                        <svg viewBox="0 0 24 24"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+        <button class="chat-toggle-btn" onclick="chatWidget.toggle()">
+            <svg viewBox="0 0 24 24"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H6l-2 2V4h16v12z"/></svg>
+            <span class="chat-notification-badge" id="chatBadge">0</span>
+        </button>
+    </div>
+</body>
+</html>
